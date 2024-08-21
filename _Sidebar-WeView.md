@@ -1,28 +1,33 @@
 # HYProject
-
-## [[프로젝트 소개]]
-
 - [[Home|Home]]
-- [[프로젝트 개요|00_ProjectIntroduce]]
+
+## 프로젝트 소개
+- [[프로젝트 소개|Intro_Project]]
 
 
-## [[프로젝트 구조]]
-### [[Framework]]
-- [[HyFramework  ...Framework Main Module]]
-- [[HyCore ...Framework Core System]]
-- [[ActionsSystem  ...FSM System]]
-- [[CharacterControlSystem ...Movement&Anim system]]
-- [[CollisionSystem  ...Collision System]]
-- [[HyFXSystem  ...Effect, Sound System]]
-- [[HyUISystem  ...UI System]]
-- [[InventorySystem  ...Inventory System]]
-- [[AIControlSystem  ...AI System]]
+## 프로젝트 구조
+
+### Plugin Framework 
+- [[HyFramework|HyFramework]]
+- [[HyCore|HyCore]]
+- [[ActionsSystem|ActionsSystem]]
+- [[CharacterControlSystem|CharacterControlSystem]]
+- [[CollisionSystem|CollisionSystem]]
+- [[HyFXSystem|HyFXSystem]]
+- [[HyUISystem|HyUISystem]]
+- [[InventorySystem|InventorySystem]]
+- [[AIControlSystem|AIControlSystem]]
+
+### Plugin Others
+- [[HyTableSystem|HyTableSystem]]
+- [[HyNetworkSystem|HyNetworkSystem]]
 
 
-## [[개발 블로그]]
+
+## 2. Test
 
 <details>
-<summary>2주차 Tech Post</summary>
+<summary>Test</summary>
 <div markdown="1">
 
 - [[코드 하이라이팅|https://github.com/boostcampwm-2022/web06-WeView/wiki/%EC%BD%94%EB%93%9C-%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8C%85]]
