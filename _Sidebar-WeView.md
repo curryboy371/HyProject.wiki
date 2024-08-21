@@ -1,15 +1,25 @@
-# WeView 👨‍👨‍👦‍👦
+# HYProject
 
-## [[✨ 프로젝트 소개|Home]]
+## [[프로젝트 소개]]
 
-- [[💡 Wiki Home|Home]]
-- [[💡 사용 설명서|사용 설명서]]
-
-
-## 💾 개발 기록
+- [[Home|Home]]
+- [[프로젝트 개요|00_ProjectIntroduce]]
 
 
-## [[💻 개발 블로그|💻-개발 블로그]]
+## [[프로젝트 구조]]
+### [[Framework]]
+- [[HyFramework  ...Framework Main Module]]
+- [[HyCore ...Framework Core System]]
+- [[ActionsSystem  ...FSM System]]
+- [[CharacterControlSystem ...Movement&Anim system]]
+- [[CollisionSystem  ...Collision System]]
+- [[HyFXSystem  ...Effect, Sound System]]
+- [[HyUISystem  ...UI System]]
+- [[InventorySystem  ...Inventory System]]
+- [[AIControlSystem  ...AI System]]
+
+
+## [[개발 블로그]]
 
 <details>
 <summary>2주차 Tech Post</summary>
