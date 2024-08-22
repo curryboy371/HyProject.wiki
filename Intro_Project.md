@@ -1,140 +1,121 @@
-### 포스트 조회  
+# 프로젝트 소개
 
-![화면_기록_2022-12-05_오전_5_26_16_AdobeExpress](https://user-images.githubusercontent.com/55542546/207896281-88534e58-4939-45f2-b531-508d38a8ee5f.gif)
+<br>
 
-스크롤이 바닥에 내려가면 3개씩 무한으로 로딩할 수 있어요.
-- 닉네임, 프로필 이미지와 같은 작성자 정보를 보여줘요.
-- 코드 이미지, 코드 줄 수, 제목, 내용 등 코드에 대한 요약도 보여줘요.
+## 주요 기능
 
-사용자가 로그인하면 게시물에 좋아요, 신고하기, 공유하기가 가능해요.  
+- Unreal5.4
 
-리뷰보기 버튼을 눌러 특정 게시물에 달린 리뷰를 볼 수 있어요.  
+- 프레임워크 - 플러그인, 모듈화
+
+- Animation - AnimLocomotion, AnimLayer
+
+- Collision - Detail Check
+
+- FSM - FGameplayTag를 활용하여 상태 계층적 구분
+
+<br>
+
+## 메인 모듈 정보
+
+### GameModule | HyProject
+- 게임 모듈
+- Framework Plugin 기능을 Game Content로 컨텐츠 추가하여 사용
+
+<br>
+
+### Plugin | HyFramework
+- 플러그인 - 프레임워크
+- 게임 제작에 필요한 기능 FSM, CharacterControl, AI, Collision, 등을 담당
+- 게임 모듈에서 사용 & 확장 되어질 목적으로 만들어짐
+
+<br>
+
+### Plugin | HyTable
+- 테이블 관리 플러그인
+- 게임에 필요한 Unreal Data Table을 생성, 로드
+
+<br>
+
+### Plugin | HyNetwork
+- 네트워크 기능 플러그인, ProtoBuf 사용
+- 게임 서버와의 통신에 필요한 기능을 담당
+
+<br>
+<br>
+
+## 모듈 설명
+
+### Game 
+
+### HyProject (Game-MainModule)
+- 클래스 접두어 Hy
+- 게임 모듈
+
+###
+
+<br>
+### Plugin 
+
+### HyFramework (Plugin)
+
+### HyFramework (Plugin-MainModule)
+
+- 클래스 접두어 Hy
+- HyFramework Plugin 메인 모듈
+- 게임의 프레임워크를 구현한 것으로 gamemode, gameinstance 등의 base가 존재
+
+
+### HyCore (Plugin-SubModule)
+- 클래스 접두어 HyCore
+- HyFramework plugin의 core 기능
+
+- 로깅 클래스를 가지고 있어 모든 모듈 ( 게임 모듈, 플러그인 모듈)에서 이 모듈을 참조하여 로깅에 활용할 것
+- 로그를 남기는 시간을 줄이기 위해 매크로, variadic template 함수를 활용하였음.
+
+
+### ActionsSystem (Plugin-SubModule)
+- 클래스 접두어 Actions, Hy
+- 캐릭터 상태를 관리할 FSM과 유사하게 사용할 시스템, State = Action
+- GameplayTags로 Action을 구분하여 각 Action을 계층별로 관리할 수 있게 함
+
+### HyUISystem (Plugin-SubModule)
+
+- 클래스 접두어 HyUI
+- UI 시스템 모듈을 분리하기 위해 사용.
+- UI Base가 되는 추상 클래스들만 넣어두고, 실제 사용하는 UI는 Game or HyFramework 모듈에 넣어 사용할 것
+- UI는 Game과 상호작용하는 부분이 많다보니 단순히 UI의 추상 클래스만 넣어둔다고 보면 됨.
+
+
+### HyFXSystem (Plugin-SubModule)
+
+- 클래스 접두어 HyFX, Hy
+- 이펙트, 사운드 등을 한 모듈에서만 관리하기 위해 생성함.
+
+
+### CharacterControlSystem (Plugin-SubModule)
+
+- 클래스 접두어 CControl, Hy
+- 캐릭터 컨트롤과 관련된 시스템을 관리
+- 애니메이션인스턴스, 애님 레이어, 무브먼트 등 
+- Input 기능 포함, CharacterBase단에서 상속할 Input Interface 제공
+
 
 
 <br>
 
-### 포스트 검색
+### Plugins | HyTable
 
-![화면_기록_2022-12-05_오전_4_17_20_AdobeExpress](https://user-images.githubusercontent.com/55542546/207896268-eb5c45e1-2530-43b4-997f-f5161d6bd8cf.gif)
-
-조건에 맞는 게시물을 자세히 검색할 수 있어요.  
-
-검색할 수 있는 조건은 아래와 같아요.
-- 태그
-- 작성자
-- 게시물에 달린 리뷰의 최소 개수
-- 게시물에 달린 좋아요의 최소 개수
-- 상세 검색어 : 제목, 내용에 들어있는 문자
-
+### HyTableSystem (Plugin-MainModule)
+- 클래스 접두어 HyTable
+- Unreal Data를 csv로 관리하기 위한 테이블
 
 <br>
 
-### 코드 하이라이팅
+### Plugins | HyNetwork
 
-![화면_기록_2022-12-05_오전_4_11_02_AdobeExpress (1)](https://user-images.githubusercontent.com/55542546/207896179-b88ef2d5-e6ab-4a0c-af33-21c90c591d97.gif)  
+### HyNetworkSystem (Plugin-MainModule)
+- 클래스 접두어 HyNetwork
 
-에디터에 입력한 텍스트에 언어에 맞는 하이라이팅을 적용할 수 있어요.  
+### ProtobufCore (Plugin-SubModule)
 
-언어를 선택하고 텍스트를 입력해도 실시간으로 하이라이팅이 적용돼요.  
-
-
-<br>  
-
-### 포스트 작성  
-
-![WeView___함께하는_코드리뷰_커뮤니티_-_Chrome_2022-12-05_05-10-43_AdobeExpress](https://user-images.githubusercontent.com/55542546/207896224-2b9c14d8-efc5-4dce-aaba-5158b86e7325.gif)
-
-코드를 입력하면 실시간으로 이미지로 변환돼요.
-
-또한 작성할 게시물에 대한 태그를 여러개 입력할 수 있어요.  
-
-아래와 같은 정보를 넣어 게시물을 작성할 수 있어요.  
-- 코드
-- 언어
-- 제목
-- 내용
-
-
-<br>
-
-### 리뷰 작성
-
-![화면_기록_2022-12-05_오전_5_44_35_AdobeExpress (1)](https://user-images.githubusercontent.com/55542546/207896216-bfb1084f-54d5-403f-b7a7-af4566b754f5.gif)  
-
-게시글에 대한 리뷰를 작성할 수 있어요.  
-
-코드를 보면서 리뷰를 할 수 있는 인터페이스를 제공하고 있어요.  
-
-오래된 리뷰부터 위에서부터 확인할 수 있어요. 스크롤을 내리면 다음 리뷰 목록을 불러올 수 있어요.  
-
-
-<br>
-
-### 인기 태그
-
-![화면_기록_2022-12-05_오전_4_55_56_AdobeExpress](https://user-images.githubusercontent.com/55542546/207896074-b37509a5-5e1d-4766-affd-aa144ac666c3.gif)  
-
-최근 하루 동안 자주 검색된 태그들의 순위를 보여주고 있어요.  
-
-15초마다 변동된 순위를 보여줘요.  
-
-실시간으로 순위 변동을 볼 수 있어요.  
-
-
-
-
-<br>
-
-### Github 로그인
-
-![화면_기록_2022-12-05_오전_5_08_04_AdobeExpress](https://user-images.githubusercontent.com/67636607/207896496-63ec7abf-540e-4a24-9bd5-117496188e52.gif)
-
-사용자 인증을 위해 GitHub OAuth 기능을 제공하고 있어요.  
-
-GitHub OAuth를 사용해 로그인 기능을 제공하고 있어요.  
-
-로그인을 하지 않으면 다음 기능이 제한돼요.  
-- 게시글 작성
-- 게시글 좋아요
-- 리뷰 작성
-- 최근 검색어
-- 최근 검색어 보기
-- 북마크
-
-
-<br>
-
-### 포스트 좋아요
-
-![화면_기록_2022-12-05_오전_5_08_15_AdobeExpress](https://user-images.githubusercontent.com/67636607/207896392-b6afbd0d-006f-4873-be2d-ae0040425ff7.gif)
-
-로그인한 사용자는 특정 게시물에 대해 좋아요를 누를 수 있어요.
-
-
-<br>
-
-### 북마크
-
-![화면_기록_2022-12-12_오전_1_54_52_AdobeExpress](https://user-images.githubusercontent.com/67636607/207896406-7af43a0b-7579-447f-b236-2484a093f91a.gif)
-
-로그인한 사용자는 특정 게시물에 대해 북마크를 할 수 있어요.
-
-로그인하지 않은 사용자는 해당 기능이 제한돼요.
-
-
-<br>
-
-### 포스트 공유
-
-![화면_기록_2022-12-12_오전_2_06_53_AdobeExpress (1)](https://user-images.githubusercontent.com/67636607/207896414-60371c90-d170-4cb8-bac2-d2347f21fe2a.gif)
-
-마음에 드는 글은 공유하기 버튼을 통해 URL을 복사할 수 있어요.
-
-
-<br>
-
-### 특정 유저의 포스트 조회
-
-![화면_기록_2022-12-12_오전_2_04_10_AdobeExpress](https://user-images.githubusercontent.com/67636607/207896419-fb36a3c2-bddc-40a9-9fde-73b4e722de97.gif)
-
-마음에 드는 사용자의 글을 따로 묶어 볼 수 있어요.
