@@ -1,5 +1,2 @@
-# 바로가기
-
-- [Github 저장소](https://github.com/boostcampwm-2022/web06-WeView)
-- [Github 위키](https://github.com/boostcampwm-2022/web06-WeView/wiki)
-- [프로젝트 소개 문서](/)
+- [Github 저장소](https://github.com/curryboy371/HyProject)
+- [Github 위키](https://github.com/curryboy371/HyProject/wiki)
