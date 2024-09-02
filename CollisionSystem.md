@@ -2,15 +2,17 @@
 
 ## 요약
 
-- Collision 기능 담당 모듈
-- 플러그인 서브 모듈
+- Attack과 관련된 Collision 기능을 담당하는 모듈
+
 
 ## 소개
 
 HyFramework Plugin의 Sub Module입니다.
-
+Attack, Hit와 관련된 충돌 처리를 담당하고, Damage Event를 캐릭터에 호출하는 기능을 수행합니다.
 
 ## 기능
+
+
 
 
 ### 충돌 처리
