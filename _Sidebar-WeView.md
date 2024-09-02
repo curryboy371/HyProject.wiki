@@ -10,13 +10,13 @@
 ### Plugin Framework 
 - [[HyFramework|HyFramework]]
 - [[HyCore|HyCore]]
+- [[AIControlSystem|AIControlSystem]]
 - [[ActionsSystem|ActionsSystem]]
 - [[CharacterControlSystem|CharacterControlSystem]]
 - [[CollisionSystem|CollisionSystem]]
 - [[HyFXSystem|HyFXSystem]]
 - [[HyUISystem|HyUISystem]]
 - [[InventorySystem|InventorySystem]]
-- [[AIControlSystem|AIControlSystem]]
 
 ### Plugin Others
 - [[HyTableSystem|HyTableSystem]]
