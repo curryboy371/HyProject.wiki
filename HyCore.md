@@ -3,7 +3,7 @@
 ## 요약
 
 - Core 모듈
-- 플러그인 서브 모듈
+- Logging System, Base Class 기능 수행
 
 ## 소개
 
