@@ -1,31 +1,16 @@
 # 프로젝트 소개
-
 <br>
 
-## 주요 기능
+## 프로젝트 정보
 
-- Unreal5.4
-
-- 프레임워크 - 플러그인, 모듈화
-
-- Animation - AnimLocomotion, AnimLayer
-
-- Collision - Detail Check
-
-- FSM - FGameplayTag를 활용하여 상태 계층적 구분
-
-<br>
-
-## 메인 모듈 정보
-
-### GameModule | HyProject
-- 게임 모듈
+### GameProject | HyProject
+- 본 프로젝트
 - Framework Plugin 기능을 Game Content로 컨텐츠 추가하여 사용
 
 <br>
 
 ### Plugin | HyFramework
-- 플러그인 - 프레임워크
+- 프레임 워크 플러그인
 - 게임 제작에 필요한 기능 FSM, CharacterControl, AI, Collision, 등을 담당
 - 게임 모듈에서 사용 & 확장 되어질 목적으로 만들어짐
 
@@ -38,10 +23,12 @@
 <br>
 
 ### Plugin | HyNetwork
-- 네트워크 기능 플러그인, ProtoBuf 사용
+- 네트워크 기능 플러그인
 - 게임 서버와의 통신에 필요한 기능을 담당
+- ProtoBuf 패킷으로 통신
 
 <br>
+
 <br>
 
 ## 모듈 설명
@@ -55,6 +42,9 @@
 ###
 
 <br>
+
+
+
 ### Plugin 
 
 ### HyFramework (Plugin)
@@ -67,17 +57,46 @@
 
 
 ### HyCore (Plugin-SubModule)
+
 - 클래스 접두어 HyCore
 - HyFramework plugin의 core 기능
-
 - 로깅 클래스를 가지고 있어 모든 모듈 ( 게임 모듈, 플러그인 모듈)에서 이 모듈을 참조하여 로깅에 활용할 것
-- 로그를 남기는 시간을 줄이기 위해 매크로, variadic template 함수를 활용하였음.
+- 로그를 남기는 시간을 줄이기 위해 매크로, Variadic Macro를 사용함
+
+### AIControlSystem (Plugin-SubModule)
+
+- 클래스 접두어 Hy, AI
+- AI 기능을 담당하는 모듈
+- Unreal Behavior Tree, Custom FSM 기능 함께 활용
 
 
 ### ActionsSystem (Plugin-SubModule)
+
 - 클래스 접두어 Actions, Hy
-- 캐릭터 상태를 관리할 FSM과 유사하게 사용할 시스템, State = Action
-- GameplayTags로 Action을 구분하여 각 Action을 계층별로 관리할 수 있게 함
+- FSM의 확장으로 상태인 Action과 애니메이션 Montage, 태그가 하나의 상태로 관리됨
+- 태그는 GameplayTag를 사용하여 상태를 계층적으로 관리할 수 있음.
+
+
+### CharacterControlSystem (Plugin-SubModule)
+
+- 클래스 접두어 CControl, Hy
+- 캐릭터 컨트롤과 관련된 시스템을 관리
+- 애니메이션인스턴스, 애님 레이어, 무브먼트 등 
+
+### CollisionSystem (Plugin-SubModule)
+
+- 클래스 접두어 Collision, Hy
+- 공격 충돌 관련 기능을 담당하는 모듈
+
+
+
+### InventorySystem (Plugin-SubModule)
+
+- 클래스 접두어 Inven, Hy
+- 인벤토리, 아이템 관련 기능을 담당하는 모듈
+
+
+
 
 ### HyUISystem (Plugin-SubModule)
 
@@ -92,13 +111,6 @@
 - 클래스 접두어 HyFX, Hy
 - 이펙트, 사운드 등을 한 모듈에서만 관리하기 위해 생성함.
 
-
-### CharacterControlSystem (Plugin-SubModule)
-
-- 클래스 접두어 CControl, Hy
-- 캐릭터 컨트롤과 관련된 시스템을 관리
-- 애니메이션인스턴스, 애님 레이어, 무브먼트 등 
-- Input 기능 포함, CharacterBase단에서 상속할 Input Interface 제공
 
 
 
@@ -118,4 +130,4 @@
 - 클래스 접두어 HyNetwork
 
 ### ProtobufCore (Plugin-SubModule)
-
+- Protobuf 관련 lib, include file이 추가된 모듈
