@@ -2,38 +2,165 @@
 
 ## 요약
 
-- AI 컨트롤을 위한 모듈
-- FSM 모듈 ActionsSystem을 참조하여 FSM과 BT를 함께 사용함
+- AI 기능 모듈
+- 플러그인 서브 모듈
 
 ## 소개
 
-정리중...
+HyFramework Plugin의 Sub Module입니다.
 
-BT는 고수준의 의사 결정을 내리고 상태를 변경시킴
-FSM은 저수준의 의사를 결정하여 이것을 처리하고, BT의 blackboard를 업데이트함
-
-이게 맞나? BT AI에서 필요한 동작은 플레이어 상태와는 상관없ㅇ어
-그럼 상태와 분리한다면 애니메이션도 따로 만들어줘야함? 
-
-음.. 그럼 ai action은 애니메이션만 재생해주고 상태만 판별하게 구분한다?
-그리고 나머지는 aicontrpoll에서 처리하고?
-이게 맞는 것 같은데?
-
-그럼 결국 태그가 필요함.
-ai도 태그가 필요하고 action 모듈도 필요한 상황.
-태그 시스템 기반 프레임워크이니 core에 서브시스템으로 옮기도록 하자.
-
+Framework에서 AI 기능을 담당하는 모듈입니다. 
 
 
 ## 기능
 
 
-### Base Class
+### Behavior Tree & FSM
+
+AI의 전체 흐름은 Behavior Tree로, 세부 동작은 FSM으로 동작합니다.
+
+Unreal Engine AIModule에 구현된 BT를 사용하여 분기문에 Select, Sequence, 업데이트에는 Service, 실행에는 Task 등을 사용했습니다.
+
+전체적인 상태는 EAIState로 나누어 Behavior 로직에 의해 관리 되고, AIState 내부에서 세부적인 동작 ( Animation, Attack 등)은 플레이어 캐릭터에서 구현해둔 FSM ( ActionsSystem )에 의해 실행됩니다.
+
+따라서 전체적인 흐름을 BT를 통해 눈으로 디버깅할 수 있었고, 세부적은 동작은 Action만 실행하여 구현하므로 BT Tree 내부 노드가 많이 늘어나지 않았다는 장점을 얻을 수 있었습니다. 
+
+
+<br>
+
+
+## 사용
+
+### Code
+
+사용된 Code입니다
+
+
+전체 ai 흐름을 관리하는 ai state code
+
+```
+UENUM(BlueprintType)
+enum class EAIState : uint8 
+{
+    EPatrol = 0 UMETA(DisplayName = "Patrol"),
+    ECombat = 1 UMETA(DisplayName = "Combat"),
+    EReturnHome = 3 UMETA(DisplayName = "Return Home"),
+    EWait = 4 UMETA(DisplayName = "Wait"),
+};
+
+
+// aistate 변경시 blackboard를 update하는 함수
+// 상태에 따라 ai의 target location 및 move state를 업데이트 해준 후
+// ai state black board를 update하여 BT의 구간을 변경한다
+void AHyAIController::SetAIStateBBK(EAIState InaiState)
+{
+        ....
+
+	// ai 상태 변경시 이동중이면 action stop
+	// 이동 move를 blackboard 추적하게 해둬서 해당 selector 탈출을 위한 수단
+	if (GET_TAG_SUBSYSTEM()->IsMoveAction(CharacterOwner->GetCurAction()))
+	{
+		CharacterOwner->HandleAction(EActionHandleType::EActionHandle_Stop);
+	}
+
+	switch (InaiState)
+	{
+	case EAIState::EPatrol:
+		CharacterMovement->SetLocomotionState(ELocomotionState::EWalk);
+		break;
+	case EAIState::ECombat:
+		CharacterMovement->SetLocomotionState(ELocomotionState::EJog);
+
+		if (AActor* Target = GetTargetActorBBK())
+		{
+			SetTargetLocationBBK(Target->GetActorLocation());
+		}
+		break;
+	case EAIState::EReturnHome:
+		CharacterMovement->SetLocomotionState(ELocomotionState::ESprint);
+		SetTargetLocationBBK(HomeLocation);
+		break;
+	case EAIState::EWait:
+		SetTargetLocationBBK(FVector::ZeroVector);
+		break;
+	default:
+		break;
+	}
+
+	BlackboardComponent->SetValue<UBlackboardKeyType_Enum>(aiStateKey, static_cast<UBlackboardKeyType_Enum::FDataType>(InaiState));
+}
+```
+
+<br>
+
+
+세부 FSM을 실행하기 위한 코드
+```
+// BTTaskNode_ExcuteAction.h
+UCLASS()
+class AICONTROLSYSTEM_API UBTTaskNode_ExcuteAction : public UBTTask_BlackboardBase
+{
+	GENERATED_BODY()
+public:
+	UBTTaskNode_ExcuteAction();
+	virtual EBTNodeResult::Type ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) override;
+
+protected:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Action)
+	FGameplayTag ActionTag;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Action)
+	EActionPriority ActionPriority;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Action)
+	FString ActionContext;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Action)
+	bool bCanStore = false;
+};
 
 
 
-### Category Logging
+// BTTaskNode_ExcuteAction.cpp
+// BTTask를 통해 AI Character의 Action을 변경합니다
+EBTNodeResult::Type UBTTaskNode_ExcuteAction::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
+{
+	EBTNodeResult::Type ResultType = Super::ExecuteTask(OwnerComp, NodeMemory);
+	bool IsAttackAction = GET_TAG_SUBSYSTEM()->IsAttackAction(ActionTag);
 
+	// 공격 액션이라면 타겟 방향으로 회전
+	if (IsAttackAction)
+	{
+		if (AActor* TargetActor = HyAIController->GetTargetActorBBK())
+		{
+			if (!CharacterBase->SetCharacterRotationIfInRange(TargetActor->GetActorLocation(), CharacterBase->EnableTargetRange))
+			{
+				return EBTNodeResult::Type::Failed;
+			}
+		}
+	}
+
+	if (CharacterBase->TriggerAction(ActionTag, ActionPriority, ActionContext, bCanStore))
+	{
+		return EBTNodeResult::Succeeded;
+	}
+}
+```
+<br>
+
+
+
+### 자료
+
+인게임 스크린샷입니다.
+
+
+Monster BT 세부 내용
+![bt_1](https://github.com/user-attachments/assets/04a33159-91e9-424b-8647-fdb9c92b6ef8)
+
+![bt_2](https://github.com/user-attachments/assets/9277d70a-799d-4819-8fbb-1de85b2f8268)
+
+![bt_3](https://github.com/user-attachments/assets/05bdf277-1a5f-44b6-b458-58c6c5d7f95a)
 
 
 
