@@ -8,10 +8,10 @@
 
 ## 주요 기능
 
-### 프레임워크
+### Framework
 - 시스템별 모듈화, 프레임워크 플러그인화
 
-### 애니메이션
+### Animation
 - 애니메이션 Layer화, DistanceMatch, FootSync 등의 기능을 사용하여 자연스러운 애니메이션 구현
 
 ### FSM
