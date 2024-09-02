@@ -3,7 +3,8 @@
 ## 요약
 
 - FSM 기능 모듈
-- 플러그인 서브 모듈
+- State에 Montage를 묶어 애니메이션과 함께 동작하는 FSM
+- FGameplayTag를 Key값으로 사용하여 상태를 계층적으로 관리하는 FSM
 
 ## 소개
 
