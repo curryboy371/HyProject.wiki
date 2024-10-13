@@ -123,19 +123,4 @@ void UHyAnimNotify_Attack::Notify()
 ```
 
 
-### TODO 
-
-1. 프레임 드랍시 Collision Passing
-
-애니메이션 프레임 기반으로 동작하기 때문에 빠르게 공격을 휘두를 때 프레임이 떨어진다면 적 캐릭터의 캡슐을 공겨 콜라이더가 통과해버리는 버그가 발생하게 됩니다.
-
-이전 프레임과 이후 프레임을 보간하여 충돌이 부족한 부분을 채워보려고 하였으나 공격 스윙의 각도가 커질 수록 보간이 무의미해진다는 결과를 확인했습니다.
-
-![image](https://github.com/user-attachments/assets/30b77c9f-c53c-4309-ab0e-ba163af5503f)
-
-
-
-
-
-
 <br>
